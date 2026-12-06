@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101216">
+  <meta name="description" content="A playful, clearly labeled Robux parody. Meet a dancing banana, prove your silliness, and unlock a surprise. No real rewards or account connection.">
+  <!-- No requests, assets, form submissions, or connections. Only the final top-level video navigation leaves this file. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Blox Bonus Lab — A Very Serious Parody</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101216;
+      --panel: #191c22;
+      --line: #30343e;
+      --text: #f7f7fa;
+      --muted: #a8adbb;
+      --accent: #bcff65;
+      --purple: #b7a0ff;
+      --danger: #ffafbc;
+      --radius: 22px;
+      font-family: "Segoe UI", Inter, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; min-width: 320px; }
+    button, input { font: inherit; }
+    button, a, input { -webkit-tap-highlight-color: transparent; }
+    button, a { touch-action: manipulation; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--purple); outline-offset: 5px; }
+    [hidden] { display: none !important; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.1; }
+    svg { display: inline-block; vertical-align: middle; }
+    .icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .svg-definitions { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .skip-link { position: absolute; left: 16px; top: -80px; z-index: 50; background: var(--accent); color: var(--bg); padding: 12px; border-radius: 8px; }
+    .skip-link:focus { top: 12px; }
+    .shell { width: min(1180px, calc(100% - 80px)); margin-inline: auto; }
+    .site-header { height: 98px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; align-items: center; gap: 11px; }
+    .brand-mark { width: 37px; height: 37px; display: grid; place-items: center; background: var(--accent); border-radius: 10px; color: var(--bg); transform: rotate(-8deg); }
+    .brand-mark svg { width: 23px; height: 23px; transform: rotate(8deg); }
+    .brand-name { font-size: 23px; font-weight: 850; letter-spacing: -1.1px; line-height: 1; }
+    .brand-name span { font-size: 9px; letter-spacing: 2.6px; display: block; color: var(--muted); margin-top: 6px; }
+    .header-links { display: flex; align-items: center; gap: 32px; font-size: 13px; font-weight: 600; }
+    .header-links > a { color: #c6c9d2; transition: color .2s; }
+    .header-links > a:hover { color: var(--accent); }
+    .status-pill { display: inline-flex; align-items: center; gap: 9px; border: 1px solid #3c4831; background: #1b2418; color: var(--accent); padding: 7px 13px; font: 10px/1.5 Consolas, monospace; letter-spacing: 1px; border-radius: 6px; white-space: nowrap; }
+    .status-dot { width: 6px; height: 6px; background: currentColor; border-radius: 100%; box-shadow: 0 0 10px #bcff6555; }
+    main { min-height: calc(100svh - 204px); }
+    .hero { padding: 76px 0 62px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 50px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--purple); font: 11px/1.5 Consolas, monospace; letter-spacing: 1.65px; margin-bottom: 26px; }
+    .eyebrow .icon { width: 16px; height: 16px; }
+    .hero h1 { font-size: clamp(46px, 5.35vw, 72px); letter-spacing: -3.8px; font-weight: 850; margin-bottom: 22px; }
+    .hero h1 span { color: var(--accent); }
+    .hero h1 em { font-style: normal; color: var(--muted); }
+    .hero-copy { color: var(--muted); font-size: 16px; max-width: 390px; line-height: 1.8; margin-bottom: 29px; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 16px; background: var(--accent); color: #19210f; padding: 16px 23px; border: 1px solid transparent; border-radius: 10px; font-size: 14px; font-weight: 800; line-height: 1.4; box-shadow: 0 4px 0 #78aa39; transition: background .18s, transform .18s, box-shadow .18s; }
+    .button:hover { background: #d0ff97; transform: translateY(-2px); box-shadow: 0 6px 0 #78aa39; }
+    .button:active { transform: translateY(3px); box-shadow: 0 1px 0 #78aa39; }
+    .button:disabled { opacity: .65; cursor: wait; transform: none; }
+    .text-link { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; color: #d3d6df; }
+    .text-link:hover { color: var(--accent); }
+    .text-link .icon { width: 15px; height: 15px; }
+    .mini-note { display: flex; align-items: center; gap: 7px; color: var(--muted); margin: 23px 0 0; font-size: 11px; }
+    .mini-note .icon { width: 14px; height: 14px; color: var(--purple); }
+    .reward-scene { position: relative; min-height: 415px; display: grid; place-items: center; isolation: isolate; overflow: clip; }
+    .scene-grid { position: absolute; inset: -30px -20px; background-image: linear-gradient(#a8adbb0a 1px, transparent 1px), linear-gradient(90deg, #a8adbb0a 1px, transparent 1px); background-size: 36px 36px; mask-image: radial-gradient(ellipse, #000 15%, transparent 70%); z-index: -2; }
+    .scene-glow { position: absolute; width: 310px; height: 310px; background: #b09aff; opacity: .13; filter: blur(65px); border-radius: 50%; z-index: -1; }
+    .orbit { position: absolute; width: 440px; height: 290px; border: 1px solid #454354; border-radius: 50%; transform: rotate(-30deg); z-index: -1; }
+    .orbit::before, .orbit::after { content: ""; position: absolute; width: 8px; height: 8px; background: var(--purple); border-radius: 50%; top: 32px; left: 66px; box-shadow: 0 0 15px #b7a0ff80; }
+    .orbit::after { top: auto; left: auto; bottom: 32px; right: 66px; background: var(--accent); }
+    .orbit-two { width: 420px; height: 250px; transform: rotate(40deg); opacity: .35; }
+    .reward-card { position: relative; width: 292px; background: linear-gradient(150deg, #30313d, #20212b 55%, #252831); border: 1px solid #53515f; border-radius: 22px; transform: rotate(-7deg); padding: 21px 24px 23px; box-shadow: 13px 20px 0 #0b0d1260, 0 25px 75px #0007; animation: card-float 6s ease-in-out infinite; }
+    .reward-top { display: flex; align-items: center; justify-content: space-between; color: #d3cce4; font: 9px/1.5 Consolas, monospace; letter-spacing: 1.3px; }
+    .reward-top .icon { width: 17px; height: 17px; color: var(--accent); }
+    .coin-wrap { height: 183px; display: grid; place-items: center; position: relative; }
+    .coin-glow { position: absolute; width: 140px; height: 140px; border-radius: 50%; background: #bcff652b; filter: blur(24px); }
+    .coin { display: grid; place-items: center; width: 130px; height: 130px; border-radius: 50%; border: 9px solid #d7ff9a; background: linear-gradient(135deg, #ddffb8 0%, #b0ec68 45%, #7dac44 100%); box-shadow: inset 0 0 0 3px #669e31, inset 2px 4px 0 #f4ffb9, 6px 7px 0 #6a963d, 8px 11px 0 #3d5b26, 8px 16px 22px #0008; transform: rotate(-18deg); }
+    .coin-cutout { width: 43px; height: 43px; background: #293a20; transform: rotate(45deg); border: 5px solid #e1ffa5; box-shadow: inset 3px 4px 0 #172a12; }
+    .reward-value { font-size: 47px; font-weight: 850; text-align: center; letter-spacing: -2px; line-height: 1.2; }
+    .reward-caption { text-align: center; color: var(--muted); font-size: 11px; margin: 3px 0 20px; }
+    .reward-bottom { display: flex; justify-content: space-between; border-top: 1px dashed #4a4c55; padding-top: 14px; font: 9px/1.5 Consolas, monospace; letter-spacing: .8px; color: var(--muted); }
+    .reward-bottom span:last-child { color: var(--accent); }
+    .scene-tag { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #4d4b5c; background: #292732; border-radius: 9px; box-shadow: 0 8px 22px #0004; font: 10px/1.5 Consolas, monospace; letter-spacing: .3px; }
+    .tag-top { top: 36px; right: 3px; transform: rotate(6deg); color: #ddd2ff; }
+    .tag-bottom { bottom: 24px; left: 0; transform: rotate(5deg); color: var(--accent); }
+    .scene-spark { position: absolute; font-size: 25px; color: var(--purple); top: 12px; left: 67px; }
+    .spark-small { top: auto; bottom: 52px; left: auto; right: 38px; color: var(--accent); font-size: 18px; }
+    .how-section { padding: 21px 0 48px; }
+    .section-caption { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; color: var(--muted); font: 10px/1.5 Consolas, monospace; letter-spacing: 1.5px; }
+    .section-caption::after { content: ""; height: 1px; background: var(--line); flex: 1; }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .how-card { border: 1px solid var(--line); border-radius: 14px; background: #181b20; padding: 23px; display: flex; gap: 17px; align-items: flex-start; }
+    .step-icon { display: grid; place-items: center; width: 40px; height: 40px; background: #292536; border-radius: 11px; color: var(--purple); flex-shrink: 0; }
+    .how-card:nth-child(2) .step-icon { background: #30301f; color: #e8da83; }
+    .how-card:nth-child(3) .step-icon { background: #25301f; color: var(--accent); }
+    .step-number { font: 9px/1.4 Consolas, monospace; color: var(--muted); letter-spacing: 1px; margin-bottom: 8px; }
+    .how-card h3 { font-size: 14px; margin-bottom: 9px; letter-spacing: -.2px; }
+    .how-card p:last-child { font-size: 11px; line-height: 1.7; color: var(--muted); margin-bottom: 0; }
+    .site-footer { border-top: 1px solid var(--line); padding-block: 23px; display: flex; align-items: center; justify-content: space-between; gap: 22px; color: var(--muted); font-size: 10px; }
+    .footer-note { display: flex; gap: 9px; align-items: flex-start; max-width: 690px; }
+    .footer-note .icon { width: 15px; height: 15px; margin-top: 1px; }
+    .footer-signoff { white-space: nowrap; font: 9px/1.5 Consolas, monospace; letter-spacing: .7px; }
+    .footer-signoff span { color: var(--purple); }
+    .flow-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 95px; align-items: center; padding: 65px 55px 75px; }
+    .flow-intro h1 { font-size: clamp(38px, 4vw, 53px); font-weight: 850; letter-spacing: -2.4px; margin-bottom: 20px; }
+    .flow-intro h1 span { color: var(--purple); }
+    .flow-intro p { font-size: 14px; color: var(--muted); max-width: 350px; }
+    .back-link { font-size: 11px; color: var(--muted); display: inline-flex; gap: 8px; align-items: center; margin-bottom: 37px; }
+    .back-link:hover { color: var(--text); }
+    .back-link .icon { width: 15px; height: 15px; }
+    .profile-art { margin-top: 35px; position: relative; width: 190px; height: 165px; display: grid; place-items: center; }
+    .profile-disc { position: absolute; width: 142px; height: 142px; background: #262333; border: 1px solid #454054; border-radius: 50%; }
+    .avatar { position: relative; width: 115px; height: 145px; filter: drop-shadow(0 9px 0 #0003); transform: rotate(-6deg); }
+    .avatar-head { position: absolute; left: 36px; top: 9px; width: 51px; height: 49px; border-radius: 12px 12px 15px 15px; background: #f1cc86; box-shadow: inset -7px 0 #dbb476; }
+    .avatar-head::before { content: ""; position: absolute; top: 19px; left: 13px; width: 5px; height: 6px; border-radius: 50%; background: #3b2c20; box-shadow: 19px 0 #3b2c20; }
+    .avatar-head::after { content: ""; position: absolute; top: 29px; left: 20px; width: 12px; height: 7px; border-bottom: 2px solid #3b2c20; border-radius: 0 0 10px 10px; }
+    .avatar-body { position: absolute; left: 27px; top: 63px; width: 69px; height: 53px; background: var(--purple); border-radius: 9px 9px 4px 4px; box-shadow: inset -9px 0 #8c73d9; }
+    .avatar-body::before, .avatar-body::after { content: ""; position: absolute; width: 20px; height: 48px; background: #b7a0ff; border-bottom: 13px solid #f1cc86; border-radius: 5px; }
+    .avatar-body::before { left: -23px; top: -3px; transform: rotate(12deg); }
+    .avatar-body::after { right: -22px; top: -18px; transform: rotate(-28deg); }
+    .avatar-legs { position: absolute; left: 29px; top: 120px; width: 28px; height: 33px; background: #d1dcf1; border-radius: 3px; box-shadow: 35px 0 #a9b8d5; }
+    .art-badge { position: absolute; right: -10px; bottom: 0; background: var(--accent); color: #25331b; border: 4px solid var(--bg); border-radius: 50%; width: 44px; height: 44px; display: grid; place-items: center; transform: rotate(10deg); }
+    .form-card { padding: 32px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 15px 50px #0002; }
+    .card-kicker { color: var(--accent); font: 10px/1.5 Consolas, monospace; letter-spacing: 1.5px; margin-bottom: 12px; }
+    .form-card h2 { font-size: 25px; letter-spacing: -.8px; margin-bottom: 9px; }
+    .card-description { font-size: 12px; color: var(--muted); margin-bottom: 23px; }
+    .demo-notice { display: flex; gap: 9px; padding: 12px 13px; background: #292536; border: 1px solid #454054; border-radius: 9px; margin-bottom: 23px; color: #d4c9f1; font-size: 11px; line-height: 1.7; }
+    .demo-notice .icon { width: 17px; height: 17px; margin-top: 1px; }
+    label { display: block; color: #e1e3ea; font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+    .input-wrap { position: relative; margin-bottom: 19px; }
+    .input-wrap > .icon { position: absolute; top: 15px; left: 14px; color: #868c9a; width: 17px; height: 17px; pointer-events: none; }
+    input { width: 100%; min-width: 0; background: #101216; border: 1px solid #3a3f4a; color: var(--text); border-radius: 9px; padding: 13px 14px; font-size: 13px; }
+    .input-wrap input { padding-left: 42px; }
+    input::placeholder { color: #858b99; opacity: 1; }
+    input:focus { border-color: var(--purple); }
+    .full-width { width: 100%; }
+    .demo-fill { display: block; border: 0; padding: 0; background: transparent; color: var(--purple); font-size: 11px; margin: 19px auto 0; text-decoration: underline; text-underline-offset: 4px; }
+    .input-hint { font-size: 10px; color: var(--muted); margin: -8px 0 23px; }
+    .flow-meta { display: flex; justify-content: center; gap: 7px; align-items: center; color: var(--muted); font: 9px/1.5 Consolas, monospace; letter-spacing: .3px; margin: 22px 0 0; }
+    .flow-meta .icon { width: 13px; height: 13px; }
+    .verify-layout { max-width: 680px; margin-inline: auto; padding: 43px 0 65px; }
+    .verify-layout .back-link { margin-bottom: 25px; }
+    .progress-heading { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 18px; }
+    .progress-heading p { margin: 0; font: 10px/1.5 Consolas, monospace; color: var(--muted); letter-spacing: 1px; }
+    .progress-heading strong { color: var(--accent); font-weight: 400; }
+    .progress-track { display: flex; gap: 7px; margin-bottom: 28px; padding: 0; list-style: none; }
+    .progress-segment { height: 5px; background: #30343e; border-radius: 10px; flex: 1; transition: background .2s; }
+    .progress-segment.current { background: var(--purple); box-shadow: 0 0 12px #b7a0ff33; }
+    .progress-segment.complete { background: var(--accent); }
+    .verify-card { position: relative; text-align: center; padding: 34px 36px 28px; overflow: hidden; }
+    .verify-card h1 { font-size: 31px; letter-spacing: -1.1px; margin: 10px 0 12px; }
+    .challenge-caption { font-size: 12px; color: var(--muted); margin-bottom: 26px; }
+    .challenge-heading-icon { font-size: 35px; margin-bottom: 10px; line-height: 1.4; }
+    .choice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-block: 22px 8px; }
+    .character-choice { position: relative; border: 1px solid #3a3f4a; background: #111318; color: var(--text); padding: 22px 6px 15px; border-radius: 13px; transition: border-color .2s, background .2s, transform .2s; }
+    .character-choice:hover { border-color: var(--purple); background: #282333; transform: translateY(-3px); }
+    .character-choice .emoji { font-size: 51px; display: block; line-height: 1.5; transform-origin: 50% 90%; }
+    .character-choice .character-label { display: block; color: var(--muted); font-size: 10px; margin-top: 11px; }
+    .dancing-banana { animation: banana-dance .65s ease-in-out infinite alternate; }
+    .sleepy-avocado { animation: breathe 3s ease-in-out infinite; }
+    .broccoli { animation: wobble 4s ease-in-out infinite; }
+    .challenge-form { max-width: 370px; margin-inline: auto; text-align: left; }
+    .challenge-form input { margin-bottom: 16px; }
+    .cat-emoji { display: inline-block; font-size: 68px; line-height: 1.5; animation: cat-tilt 2.8s ease-in-out infinite; }
+    .math-prompt { color: var(--purple); font-weight: 850; letter-spacing: -3px; font-size: 55px; line-height: 1.4; margin: 20px 0; }
+    .answer-button { display: flex; align-items: center; gap: 13px; padding: 15px 18px; width: 100%; color: #e2e5ec; border: 1px solid #3a3f4a; background: #111318; border-radius: 10px; text-align: left; font-size: 13px; margin-top: 10px; transition: background .2s, border-color .2s; }
+    .answer-button:hover { background: #282333; border-color: var(--purple); }
+    .answer-key { display: grid; place-items: center; width: 25px; height: 25px; font: 10px/1 Consolas, monospace; color: var(--muted); border: 1px solid #414550; border-radius: 5px; }
+    .feedback { min-height: 26px; margin: 18px 0 0; font-size: 12px; color: var(--danger); }
+    .feedback.success { color: var(--accent); }
+    .challenge-disclaimer { color: var(--muted); font-size: 10px; margin: 18px 0 0; }
+    .shake { animation: shake .35s ease-in-out; }
+    .pop-in { animation: pop-in .3s ease-out; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .redirect-icon { display: inline-grid; place-items: center; width: 80px; height: 80px; font-size: 40px; border: 1px solid #465638; background: #25301f; border-radius: 50%; margin-bottom: 15px; }
+    .redirect-link { display: inline-flex; margin-top: 10px; }
+    .noscript { margin: 30px auto; max-width: 640px; background: #292536; border: 1px solid var(--purple); border-radius: 12px; padding: 20px; }
+    @keyframes card-float { 0%, 100% { transform: translateY(0) rotate(-7deg); } 50% { transform: translateY(-10px) rotate(-5deg); } }
+    @keyframes banana-dance { from { transform: translate(-7px, 0) rotate(-18deg); } to { transform: translate(7px, -7px) rotate(18deg); } }
+    @keyframes breathe { 50% { transform: scale(1.05); } }
+    @keyframes wobble { 45%, 55% { transform: rotate(0); } 48% { transform: rotate(-6deg); } 52% { transform: rotate(6deg); } }
+    @keyframes cat-tilt { 0%, 70%, 100% { transform: rotate(0); } 80%, 90% { transform: rotate(-12deg); } }
+    @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+    @keyframes pop-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @media (min-width: 1450px) { .hero { padding-block: 90px 80px; } }
+    @media (max-width: 1000px) {
+      .shell { width: calc(100% - 48px); }
+      .hero { gap: 20px; }
+      .hero h1 { font-size: 56px; letter-spacing: -3px; }
+      .reward-scene { transform: scale(.9); }
+      .how-card { padding: 20px 16px; gap: 12px; }
+      .flow-layout { padding-inline: 15px; gap: 40px; }
+    }
+    @media (max-width: 760px) {
+      .site-header { height: 82px; }
+      .header-links { gap: 16px; }
+      .header-links > a { display: none; }
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 45px; gap: 22px; }
+      .hero h1 { font-size: clamp(46px, 9vw, 64px); }
+      .hero-copy { margin-inline: auto; max-width: 410px; font-size: 14px; }
+      .hero-actions, .mini-note { justify-content: center; }
+      .hero .eyebrow { font-size: 10px; letter-spacing: 1.1px; margin-bottom: 20px; }
+      .reward-scene { transform: none; min-height: 425px; max-width: 450px; width: 100%; margin-inline: auto; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .how-card { padding: 20px; }
+      .how-card h3 { margin-bottom: 6px; }
+      .how-card p:last-child { font-size: 12px; }
+      .step-number { margin-bottom: 6px; }
+      .site-footer { align-items: flex-start; flex-direction: column; gap: 13px; }
+      .flow-layout { grid-template-columns: 1fr; max-width: 470px; margin-inline: auto; gap: 25px; padding: 30px 0 45px; }
+      .flow-intro h1 { font-size: 39px; }
+      .flow-intro p { max-width: none; margin-bottom: 0; }
+      .flow-intro .eyebrow { margin-bottom: 16px; }
+      .profile-art { display: none; }
+      .back-link { margin-bottom: 24px; }
+      .form-card { padding: 26px; }
+      .verify-layout { padding-top: 28px; }
+    }
+    @media (max-width: 420px) {
+      .shell { width: calc(100% - 32px); }
+      .brand-name { font-size: 20px; }
+      .brand-name span { font-size: 8px; letter-spacing: 2px; }
+      .brand-mark { width: 32px; height: 32px; }
+      .status-pill { font-size: 8px; padding: 6px 8px; gap: 6px; letter-spacing: .4px; }
+      .hero h1 { letter-spacing: -2.8px; }
+      .hero-actions { gap: 24px; flex-direction: column; }
+      .hero { padding-bottom: 28px; }
+      .reward-scene { min-height: 410px; }
+      .reward-card { width: min(260px, calc(100% - 48px)); }
+      .orbit { width: 100%; height: 270px; }
+      .orbit-two { width: 94%; height: 235px; }
+      .scene-grid { inset: 0; }
+      .tag-top { top: 30px; right: -1px; font-size: 8px; }
+      .tag-bottom { bottom: 24px; left: -1px; font-size: 8px; }
+      .scene-spark { left: 22px; }
+      .verify-card { padding: 27px 18px 22px; }
+      .verify-card h1 { font-size: 26px; }
+      .choice-grid { gap: 8px; }
+      .character-choice .emoji { font-size: 40px; }
+      .character-choice .character-label { font-size: 9px; }
+      .progress-heading p { letter-spacing: .3px; font-size: 9px; }
+      .math-prompt { font-size: 48px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 3 9 5v8l-9 5-9-5V8l9-5Z"/><path d="m3 8 9 5 9-5M12 13v8M7.5 5.5l9 5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8H8a3 3 0 1 1 3-3l1 3Zm0 0h4a3 3 0 1 0-3-3l-1 3Z"/></symbol>
+  </svg>
+
+  <header class="site-header shell">
+    <a class="brand" href="#home" aria-label="Blox Bonus Lab home">
+      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg></span>
+      <span class="brand-name">blox<span>BONUS LAB</span></span>
+    </a>
+    <nav class="header-links" aria-label="Main navigation">
+      <a href="#how-it-works" id="how-link">How it works</a>
+      <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>PARODY MODE: ON</span>
+    </nav>
+  </header>
+
+  <noscript><div class="noscript">Enable JavaScript to play this parody demo. No real Robux are available here. Never enter a real account password.</div></noscript>
+
+  <main id="main-content" class="shell" tabindex="-1">
+    <section id="home-page" aria-labelledby="home-title">
+      <div class="hero">
+        <div>
+          <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>BIG REWARDS. QUESTIONABLE SCIENCE.</div>
+          <h1 id="home-title" tabindex="-1">Your next<br><span>big reward.</span><br><em>Probably.</em></h1>
+          <p class="hero-copy">A few clicks. A little silliness. One legendary surprise. Welcome to the internet's least serious reward lab.</p>
+          <div class="hero-actions">
+            <a class="button" href="#login">Get Free Robux<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="text-link" href="#how-it-works">How does this work?<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <p class="mini-note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>Just a parody. No real Robux or account connection.</p>
+        </div>
+        <div class="reward-scene" role="img" aria-label="A floating fantasy reward card with a lime green coin and 10,000 imaginary Robux. Value: zero real Robux.">
+          <div class="scene-grid"></div><div class="scene-glow"></div>
+          <div class="orbit"></div><div class="orbit orbit-two"></div>
+          <span class="scene-spark">✦</span><span class="scene-spark spark-small">✧</span>
+          <div class="reward-card">
+            <div class="reward-top">THE DREAM DROP<svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg></div>
+            <div class="coin-wrap"><div class="coin-glow"></div><div class="coin"><div class="coin-cutout"></div></div></div>
+            <div class="reward-value">10,000</div>
+            <p class="reward-caption">imaginary Robux. unlimited vibes.</p>
+            <div class="reward-bottom"><span>REAL VALUE: 0 ROBUX</span><span>100% FICTIONAL</span></div>
+          </div>
+          <div class="scene-tag tag-top">✦&nbsp; SCIENTIFICALLY UNPROVEN</div>
+          <div class="scene-tag tag-bottom"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>BANANA-APPROVED</div>
+        </div>
+      </div>
+      <section class="how-section" id="how-it-works" aria-labelledby="how-title">
+        <h2 class="section-caption" id="how-title" tabindex="-1">THREE STEPS TO SOMETHING</h2>
+        <div class="steps-grid">
+          <article class="how-card"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span><div><p class="step-number">01 / CHECK IN</p><h3>Pick your player name</h3><p>A made-up identity for a made-up mission.</p></div></article>
+          <article class="how-card"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span><div><p class="step-number">02 / GET SILLY</p><h3>Prove you're human-ish</h3><p>Our banana has a few questions for you.</p></div></article>
+          <article class="how-card"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg></span><div><p class="step-number">03 / THE BIG REVEAL</p><h3>Unlock the surprise</h3><p>No actual currency. Excellent plot twist.</p></div></article>
+        </div>
+      </section>
+    </section>
+
+    <section id="login-page" aria-labelledby="login-title" hidden>
+      <div class="flow-layout">
+        <div class="flow-intro">
+          <a class="back-link" href="#home"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Back to the lab</a><br>
+          <div class="eyebrow">PLAYER CHECK-IN / 01</div>
+          <h1 id="login-title" tabindex="-1">New mission.<br><span>Who dis?</span></h1>
+          <p>Every great adventure starts with a wildly unnecessary check-in. Invent an alias. Bring your best banana energy.</p>
+          <div class="profile-art" aria-hidden="true"><div class="profile-disc"></div><div class="avatar"><div class="avatar-head"></div><div class="avatar-body"></div><div class="avatar-legs"></div></div><div class="art-badge"><svg class="icon"><use href="#i-check"/></svg></div></div>
+        </div>
+        <div>
+          <div class="form-card">
+            <p class="card-kicker">DEMO LOGIN</p>
+            <h2>Enter the bonus lab</h2>
+            <p class="card-description">No account needed. Your imagination will do.</p>
+            <div class="demo-notice" id="login-notice"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span><strong>Made-up details only.</strong> This is not a Roblox login. Never use a real password.</span></div>
+            <!-- No name attributes: these fields cannot be serialized as account credentials. -->
+            <form id="login-form" autocomplete="off" aria-describedby="login-notice password-hint">
+              <label for="demo-username">Username <span class="visually-hidden">(invent an alias)</span></label>
+              <div class="input-wrap"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><input id="demo-username" type="text" placeholder="e.g. BananaBoss" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" required></div>
+              <label for="demo-password">Password <span style="color:var(--muted);font-weight:400">(pretend one!)</span></label>
+              <div class="input-wrap"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><input id="demo-password" type="password" placeholder="Make up something silly" maxlength="64" autocomplete="off" required></div>
+              <p class="input-hint" id="password-hint">Discarded on submit. Never saved or sent anywhere.</p>
+              <button class="button full-width" type="submit">Let me in<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <button class="demo-fill" id="demo-fill" type="button">Feeling lazy? Use demo details</button>
+            </form>
+          </div>
+          <p class="flow-meta"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>ZERO ACCOUNT CONNECTIONS. MAXIMUM NONSENSE.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="verify-page" aria-labelledby="verify-title" hidden>
+      <div class="verify-layout">
+        <a class="back-link" href="#login"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Back to check-in</a>
+        <div class="progress-heading"><p>HUMAN-ISH VERIFICATION</p><p id="step-counter">LEVEL <strong>01</strong> / 03</p></div>
+        <ol class="progress-track" aria-label="Verification progress">
+          <li class="progress-segment current" aria-current="step"><span class="visually-hidden">Step 1: Dancing banana</span></li>
+          <li class="progress-segment"><span class="visually-hidden">Step 2: Speak cat</span></li>
+          <li class="progress-segment"><span class="visually-hidden">Step 3: Suspicious math</span></li>
+        </ol>
+        <div class="form-card verify-card" id="challenge-card">
+          <p class="card-kicker" id="player-greeting">HEY, PLAYER. LOOKING VERY HUMAN TODAY.</p>
+
+          <div id="challenge-banana" class="challenge">
+            <h1 id="verify-title" tabindex="-1">Find the dancing banana.</h1>
+            <p class="challenge-caption">One of these snacks has main-character energy.<br>Click the banana to approve its dance moves.</p>
+            <div class="choice-grid">
+              <button type="button" class="character-choice" data-banana-choice="avocado" aria-label="Choose the sleepy avocado"><span class="emoji sleepy-avocado" aria-hidden="true">🥑</span><span class="character-label">needs a nap</span></button>
+              <button type="button" class="character-choice" data-banana-choice="banana" aria-label="Choose the dancing banana"><span class="emoji dancing-banana" aria-hidden="true">🍌</span><span class="character-label">can't stop, won't stop</span></button>
+              <button type="button" class="character-choice" data-banana-choice="broccoli" aria-label="Choose the broccoli"><span class="emoji broccoli" aria-hidden="true">🥦</span><span class="character-label">just here for snacks</span></button>
+            </div>
+          </div>
+
+          <div id="challenge-cat" class="challenge" hidden>
+            <span class="cat-emoji" role="img" aria-label="A curious cat">🐱</span>
+            <h1 id="cat-title" tabindex="-1">Do you speak fluent cat?</h1>
+            <p class="challenge-caption">Our chief security officer only speaks feline.<br>Type the sound a cat makes. Yes, really.</p>
+            <form id="cat-form" class="challenge-form" autocomplete="off">
+              <label for="cat-answer">Your best cat impression</label>
+              <input id="cat-answer" type="text" placeholder="Hint: it rhymes with now…" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="verification-feedback" required>
+              <button class="button full-width" type="submit">Submit to the cat council<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </form>
+          </div>
+
+          <div id="challenge-math" class="challenge" hidden>
+            <div class="challenge-heading-icon" aria-hidden="true">🧠</div>
+            <h1 id="math-title" tabindex="-1">One final brain cell.</h1>
+            <p class="challenge-caption">Very advanced mathematics. Take your time.<br>What do you get when you add a banana to a banana?</p>
+            <div class="math-prompt" aria-label="Banana plus banana equals what?"><span aria-hidden="true">🍌 + 🍌 = ?</span></div>
+            <div class="challenge-form">
+              <button class="answer-button" type="button" data-math-answer="42"><span class="answer-key" aria-hidden="true">A</span>42. It's always 42.</button>
+              <button class="answer-button" type="button" data-math-answer="bananas"><span class="answer-key" aria-hidden="true">B</span>Two bananas. Obviously.</button>
+              <button class="answer-button" type="button" data-math-answer="taxes"><span class="answer-key" aria-hidden="true">C</span>An unexpected tax bill.</button>
+            </div>
+          </div>
+
+          <div id="challenge-done" class="challenge" hidden>
+            <span class="redirect-icon" aria-hidden="true">✓</span>
+            <h1 id="done-title" tabindex="-1">Certified human-ish.</h1>
+            <p class="challenge-caption">The banana approves. Opening your video surprise…</p>
+            <a class="button redirect-link" href="https://youtu.be/dQw4w9WgXcQ?list=RDdQw4w9WgXcQ" rel="noreferrer">Open the surprise<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <p id="verification-feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <p class="challenge-disclaimer" style="text-align:center">Just for fun. Finishing opens a surprise video on YouTube.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <div class="footer-note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>A parody demo, not affiliated with Roblox. No real Robux, prizes, or account access.<br>Never share your real account password on a reward website.</span></div>
+    <span class="footer-signoff">MADE WITH <span>✦</span> AND QUESTIONABLE INTENTIONS</span>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // Everything stays in memory. No backend, cookies, localStorage, or external assets.
+      const VIDEO_URL = 'https://youtu.be/dQw4w9WgXcQ?list=RDdQw4w9WgXcQ';
+      const $ = (id) => document.getElementById(id);
+      const pages = { home: $('home-page'), login: $('login-page'), verify: $('verify-page') };
+      const challenges = [$('challenge-banana'), $('challenge-cat'), $('challenge-math'), $('challenge-done')];
+      const titles = [$('verify-title'), $('cat-title'), $('math-title'), $('done-title')];
+      const segments = Array.from(document.querySelectorAll('.progress-segment'));
+      let sessionStarted = false;
+      let playerAlias = '';
+      let currentStep = 0;
+      let finished = false;
+
+      function resetSession() {
+        sessionStarted = false;
+        playerAlias = '';
+        currentStep = 0;
+        finished = false;
+        $('login-form').reset();
+        $('demo-username').setCustomValidity('');
+        $('cat-form').reset();
+        $('cat-answer').removeAttribute('aria-invalid');
+        $('player-greeting').textContent = 'HEY, PLAYER. LOOKING VERY HUMAN TODAY.';
+        setFeedback('');
+      }
+
+      function setFeedback(message, success = false) {
+        const feedback = $('verification-feedback');
+        feedback.textContent = message;
+        feedback.classList.toggle('success', success);
+      }
+
+      function wrongAnswer(message, target) {
+        setFeedback(message);
+        // Re-trigger the animation even if the same wrong answer is chosen again.
+        target.classList.remove('shake');
+        void target.offsetWidth;
+        target.classList.add('shake');
+      }
+
+      function showStep(step, focus = true) {
+        currentStep = step;
+        challenges.forEach((challenge, index) => {
+          challenge.hidden = index !== step;
+          challenge.classList.toggle('pop-in', index === step);
+        });
+        segments.forEach((segment, index) => {
+          segment.classList.toggle('complete', index < step);
+          segment.classList.toggle('current', index === step);
+          if (index === step) segment.setAttribute('aria-current', 'step');
+          else segment.removeAttribute('aria-current');
+        });
+        $('step-counter').textContent = step < 3 ? `LEVEL ${String(step + 1).padStart(2, '0')} / 03` : '03 / 03 COMPLETE';
+        $('verify-page').setAttribute('aria-labelledby', titles[step].id);
+        if (focus) titles[step].focus({ preventScroll: true });
+      }
+
+      function renderRoute(focus = true) {
+        const hash = window.location.hash.slice(1);
+        let route = hash === 'how-it-works' || hash === 'main-content' ? 'home' : hash || 'home';
+        if (!Object.hasOwn(pages, route)) {
+          route = 'home';
+          window.history.replaceState(null, '', '#home');
+        }
+        if (route === 'verify' && !sessionStarted) {
+          route = 'login';
+          window.history.replaceState(null, '', '#login');
+        }
+        if (route !== 'verify') resetSession();
+        Object.entries(pages).forEach(([name, page]) => { page.hidden = name !== route; });
+        const routeNames = { home: 'A Very Serious Parody', login: 'Demo Login', verify: 'Human-ish Verification' };
+        document.title = `Blox Bonus Lab — ${routeNames[route]}`;
+        if (route === 'verify') {
+          showStep(currentStep, focus);
+        } else if (focus) {
+          const heading = hash === 'how-it-works' ? $('how-title') : hash === 'main-content' ? $('main-content') : $(route === 'login' ? 'login-title' : 'home-title');
+          heading.focus({ preventScroll: true });
+        }
+        if (hash === 'how-it-works') $('how-it-works').scrollIntoView({ block: 'start' });
+        else if (focus) window.scrollTo(0, 0);
+      }
+
+      // Skip to the active screen without navigating away from the current challenge.
+      document.querySelector('.skip-link').addEventListener('click', (event) => {
+        event.preventDefault();
+        $('main-content').focus({ preventScroll: true });
+        $('main-content').scrollIntoView({ block: 'start' });
+      });
+
+      $('demo-fill').addEventListener('click', () => {
+        $('demo-username').setCustomValidity('');
+        $('demo-username').value = 'BananaBoss';
+        $('demo-password').value = 'definitely-not-a-password';
+        $('login-form').querySelector('[type="submit"]').focus();
+      });
+
+      $('login-form').addEventListener('submit', (event) => {
+        event.preventDefault();
+        playerAlias = $('demo-username').value.trim();
+        // Never read the password. Reset the entire form immediately to discard it.
+        $('login-form').reset();
+        if (!playerAlias) {
+          $('demo-username').focus();
+          $('demo-username').setCustomValidity('Give your imaginary player a name first.');
+          $('demo-username').reportValidity();
+          return;
+        }
+        sessionStarted = true;
+        currentStep = 0;
+        finished = false;
+        $('cat-form').reset();
+        $('cat-answer').removeAttribute('aria-invalid');
+        setFeedback('');
+        // textContent prevents an alias from being interpreted as HTML.
+        $('player-greeting').textContent = `HEY, ${playerAlias.toUpperCase()}. LOOKING VERY HUMAN TODAY.`;
+        window.location.hash = 'verify';
+      });
+      $('demo-username').addEventListener('input', () => $('demo-username').setCustomValidity(''));
+
+      document.querySelectorAll('[data-banana-choice]').forEach((button) => {
+        button.addEventListener('click', () => {
+          if (!sessionStarted || currentStep !== 0 || finished) return;
+          if (button.dataset.bananaChoice !== 'banana') {
+            const message = button.dataset.bananaChoice === 'avocado'
+              ? 'The avocado is on its lunch break. Find the yellow dancing legend.'
+              : 'That broccoli has two left florets. Try the banana.';
+            wrongAnswer(message, button);
+            return;
+          }
+          showStep(1);
+          setFeedback('Dance moves approved. The cat council awaits.', true);
+        });
+      });
+
+      $('cat-form').addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!sessionStarted || currentStep !== 1 || finished) return;
+        const answer = $('cat-answer').value.trim().toLowerCase().replace(/[.!?\s]+/g, '');
+        // Accept common English and regional spellings, punctuation, and enthusiastic meooows.
+        const soundsLikeACat = /^(?:m+e+o+w+|m+i+a+o+w*|m+e+w+|m+i+a+u+|m+y+a+w+|nya+n*|ညောင်)$/u.test(answer);
+        if (!soundsLikeACat) {
+          $('cat-answer').setAttribute('aria-invalid', 'true');
+          wrongAnswer('The council is confused. Try typing "meow". No accent required.', $('cat-form'));
+          $('cat-answer').focus();
+          return;
+        }
+        $('cat-answer').removeAttribute('aria-invalid');
+        $('cat-form').reset();
+        showStep(2);
+        setFeedback('Purr-fect. You have been accepted by the cat council.', true);
+      });
+      $('cat-answer').addEventListener('input', () => {
+        $('cat-answer').removeAttribute('aria-invalid');
+        setFeedback('');
+      });
+
+      document.querySelectorAll('[data-math-answer]').forEach((button) => {
+        button.addEventListener('click', () => {
+          if (!sessionStarted || currentStep !== 2 || finished) return;
+          if (button.dataset.mathAnswer !== 'bananas') {
+            wrongAnswer(button.dataset.mathAnswer === '42'
+              ? 'A strong answer to life. A weak answer to fruit. Try again.'
+              : 'Please leave the bananas out of your financial problems.', button);
+            return;
+          }
+          finished = true;
+          showStep(3);
+          setFeedback('Verification complete. Deploying the legendary surprise.', true);
+          // Immediate navigation: no timer, countdown, popup, or third-party request beforehand.
+          window.location.assign(VIDEO_URL);
+        });
+      });
+
+      // If the user returns from the video, start a fresh demo rather than redirecting again.
+      window.addEventListener('pageshow', (event) => {
+        if (event.persisted) {
+          resetSession();
+          window.history.replaceState(null, '', '#home');
+          renderRoute(false);
+        }
+      });
+      window.addEventListener('hashchange', () => renderRoute());
+      renderRoute(false);
+    })();
+  </script>
+</body>
+</html>
