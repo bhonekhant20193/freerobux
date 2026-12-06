@@ -181,6 +181,48 @@
     .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
     .redirect-icon { display: inline-grid; place-items: center; width: 80px; height: 80px; font-size: 40px; border: 1px solid #465638; background: #25301f; border-radius: 50%; margin-bottom: 15px; }
     .redirect-link { display: inline-flex; margin-top: 10px; }
+    .age-field { padding: 17px; margin: 0 0 22px; border: 1px dashed #6c6344; background: #26251d; border-radius: 12px; }
+    .age-field-label { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; margin: 0 0 10px; font-weight: 700; }
+    .age-field-label span { color: #e8da83; font: 8px/1.5 Consolas, monospace; letter-spacing: .7px; }
+    .age-launch { display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 12px; padding: 12px; border: 1px solid #5b553d; border-radius: 8px; background: #151610; color: #f2e9b7; text-align: left; font-size: 12px; }
+    .age-launch:hover { border-color: #e8da83; background: #302c1c; }
+    .age-status { margin: 10px 0 0; font-size: 10px; line-height: 1.7; color: #c6bea0; }
+    .age-status.approved { color: var(--accent); }
+    #login-submit:disabled { cursor: not-allowed; box-shadow: none; }
+    .age-bureau { width: min(570px, calc(100% - 30px)); max-height: calc(100svh - 32px); padding: 0; margin: auto; border: 1px solid #61593b; border-radius: 20px; background: #191c22; color: var(--text); box-shadow: 0 30px 100px #000a; overflow-y: auto; }
+    .age-bureau::backdrop { background: #080a10dc; backdrop-filter: blur(7px); }
+    .age-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 20px 25px; border-bottom: 1px solid #454132; background: #24241e; }
+    .age-dialog-header h2 { color: #e8da83; font: 11px/1.5 Consolas, monospace; letter-spacing: 1.1px; margin: 0; }
+    .age-close { width: 32px; height: 32px; flex-shrink: 0; border: 1px solid #625a42; background: transparent; color: #e8da83; border-radius: 8px; font-size: 23px; line-height: 1; }
+    .age-dialog-body { padding: 23px 28px 27px; text-align: center; }
+    .age-dialog-description { color: var(--muted); font-size: 11px; margin-bottom: 21px; }
+    .age-progress { display: flex; gap: 7px; list-style: none; padding: 0; margin: 0 0 22px; }
+    .age-progress li { flex: 1; height: 4px; background: #393a3d; border-radius: 3px; }
+    .age-progress li.current { background: #e8da83; }
+    .age-progress li.complete { background: var(--accent); }
+    .age-stage-counter { color: #d1c78e; font: 10px/1.5 Consolas, monospace; letter-spacing: 1px; margin-bottom: 15px; }
+    .age-stage h3 { font-size: 27px; letter-spacing: -.8px; margin-bottom: 12px; }
+    .age-stage-copy { color: var(--muted); font-size: 12px; margin-bottom: 18px; }
+    .age-readout { font-size: 80px; letter-spacing: -5px; font-weight: 850; line-height: 1.1; color: #e8da83; font-variant-numeric: tabular-nums; }
+    .age-readout-caption { color: var(--muted); font: 10px/1.5 Consolas, monospace; margin: 7px 0 20px; }
+    .age-stage input[type="range"] { accent-color: #e8da83; cursor: pointer; padding: 0; border: 0; height: 32px; margin: 0; background: transparent; }
+    .age-slider-label { text-align: left; font-size: 11px; }
+    .age-nudges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0 23px; }
+    .bureau-button { padding: 11px 8px; font-size: 11px; border: 1px solid #4a4c51; border-radius: 8px; background: #111318; color: #e1e3ea; }
+    .bureau-button:hover { border-color: #e8da83; color: #e8da83; background: #2c291e; }
+    .age-translation { margin: 18px 0 23px; padding: 15px; background: #292536; border: 1px solid #454054; border-radius: 10px; font-size: 13px; }
+    .age-translation strong { color: var(--purple); font-family: Consolas, monospace; letter-spacing: 1px; }
+    .age-stage form { text-align: left; }
+    .age-stage input[type="text"] { text-transform: uppercase; margin-bottom: 17px; }
+    .stamp-arena { position: relative; min-height: 188px; border: 1px dashed #686045; border-radius: 12px; margin: 20px 0 14px; background: repeating-linear-gradient(0deg, #e8da8304, #e8da8304 25px, #e8da830c 26px, #e8da8304 27px); overflow: hidden; }
+    .stamp-watermark { position: absolute; top: 27px; left: 0; right: 0; pointer-events: none; color: #b4aa775c; font: 13px/1.5 Consolas, monospace; letter-spacing: 3px; transform: rotate(-9deg); }
+    .stamp-button { position: absolute; left: 50%; top: 115px; transform: translateX(-50%); width: 155px; padding: 13px 7px; border: 2px solid #e8da83; color: #e8da83; border-radius: 8px; background: #28241a; font-weight: 800; font-size: 12px; box-shadow: 0 4px 0 #766637; transition: left .12s, top .12s; }
+    .stamp-button:active { background: #423921; box-shadow: 0 1px 0 #766637; }
+    .stamp-count { font: 11px/1.5 Consolas, monospace; color: #e8da83; margin: 12px 0 0; }
+    .age-confirm-number { font-size: 76px; color: var(--purple); font-weight: 850; line-height: 1.2; letter-spacing: -4px; margin: 20px 0; }
+    .age-confirm-actions { display: grid; gap: 13px; }
+    .age-dialog-feedback { min-height: 38px; color: #e8da83; font-size: 11px; line-height: 1.6; margin: 19px 0 0; }
+    .age-dialog-feedback.success { color: var(--accent); }
     .big-mascot { display: inline-block; font-size: 72px; line-height: 1.5; margin-bottom: 8px; }
     .duck-mascot { animation: duck-bob 2.3s ease-in-out infinite; }
     .goblin-mascot { animation: cat-tilt 3s ease-in-out infinite; }
@@ -256,6 +298,11 @@
       .back-link { margin-bottom: 24px; }
       .form-card { padding: 26px; }
       .verify-layout { padding-top: 28px; }
+      .age-dialog-header { padding: 16px 18px; }
+      .age-dialog-body { padding: 20px 18px; }
+      .age-stage h3 { font-size: 25px; }
+      .age-nudges { gap: 6px; }
+      .age-dialog-header h2 { font-size: 9px; letter-spacing: .5px; }
     }
     @media (max-width: 420px) {
       .shell { width: calc(100% - 32px); }
@@ -376,7 +423,12 @@
               <label for="demo-password">Password <span style="color:var(--muted);font-weight:400">(pretend one!)</span></label>
               <div class="input-wrap"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><input id="demo-password" type="password" placeholder="Make up something silly" maxlength="64" autocomplete="off" required></div>
               <p class="input-hint" id="password-hint">Discarded on submit. Never saved or sent anywhere.</p>
-              <button class="button full-width" type="submit">Let me in<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <div class="age-field">
+                <p class="age-field-label" id="age-field-label">Age <span>BUREAUCRACY DLC</span></p>
+                <button class="age-launch" id="open-age-selector" type="button" aria-haspopup="dialog" aria-controls="age-dialog" aria-describedby="age-status"><span id="age-summary">Choose a pretend age. The hard way.</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                <p class="age-status" id="age-status" role="status" aria-live="polite">Required to continue. Pick a fake age; nothing is saved.</p>
+              </div>
+              <button class="button full-width" id="login-submit" type="submit" disabled aria-describedby="age-status">Let me in<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
               <button class="demo-fill" id="demo-fill" type="button">Feeling lazy? Use demo details</button>
             </form>
           </div>
@@ -525,6 +577,72 @@
     </section>
   </main>
 
+  <dialog class="age-bureau" id="age-dialog" aria-labelledby="age-dialog-title" aria-describedby="age-dialog-description">
+    <div class="age-dialog-header">
+      <h2 id="age-dialog-title">DEPARTMENT OF UNNECESSARY BIRTHDAYS</h2>
+      <button class="age-close" id="close-age-selector" type="button" aria-label="Close age selector">&#x00D7;</button>
+    </div>
+    <div class="age-dialog-body">
+      <p class="age-dialog-description" id="age-dialog-description">A fake age. Four departments. An entirely preventable experience.</p>
+      <ol class="age-progress" aria-label="Age paperwork progress">
+        <li class="current" aria-current="step"><span class="visually-hidden">1: Backwards slider</span></li>
+        <li><span class="visually-hidden">2: Roman numeral paperwork</span></li>
+        <li><span class="visually-hidden">3: Seven official stamps</span></li>
+        <li><span class="visually-hidden">4: Five final confirmations</span></li>
+      </ol>
+      <p class="age-stage-counter" id="age-stage-counter">DEPARTMENT 1 / 4</p>
+
+      <section class="age-stage" id="age-stage-dial" aria-labelledby="age-dial-title">
+        <h3 id="age-dial-title" tabindex="-1">How old are you, allegedly?</h3>
+        <p class="age-stage-copy">Choose any pretend age. Our slider goes backwards,<br>and the buttons were designed by a committee.</p>
+        <div class="age-readout" id="age-readout" aria-hidden="true">42</div>
+        <p class="age-readout-caption">alleged human years</p>
+        <label class="age-slider-label" for="age-range">Backwards birthday slider (right makes you younger)</label>
+        <input id="age-range" type="range" min="1" max="99" step="1" value="58" aria-valuetext="42 pretend years old" aria-describedby="age-range-help">
+        <p class="range-labels" id="age-range-help"><span>99: ancient legend</span><span>1: recently installed</span></p>
+        <div class="age-nudges">
+          <button class="bureau-button" id="age-minus" type="button">&#x2212;3 birthdays</button>
+          <button class="bureau-button" id="age-plus" type="button">+7 birthdays</button>
+          <button class="bureau-button" id="age-random" type="button">Birthday roulette</button>
+        </div>
+        <button class="button full-width" id="age-lock" type="button">This is my alleged age<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </section>
+
+      <section class="age-stage" id="age-stage-roman" aria-labelledby="age-roman-title" hidden>
+        <h3 id="age-roman-title" tabindex="-1">Please use Roman numerals.</h3>
+        <p class="age-stage-copy">Our computer is from 44 BC.<br>Translate your age for the ancient committee.</p>
+        <p class="age-translation">Pretend age: <span id="age-decimal-hint">42</span>. Official translation: <strong id="age-roman-hint">XLII</strong>.</p>
+        <form id="age-roman-form" autocomplete="off">
+          <label for="age-roman-answer">Age, but make it ancient</label>
+          <input id="age-roman-answer" type="text" placeholder="Copy the official translation above" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" required aria-describedby="age-dialog-feedback">
+          <button class="button full-width" type="submit">Submit to the ancient committee<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </form>
+      </section>
+
+      <section class="age-stage" id="age-stage-stamps" aria-labelledby="age-stamps-title" hidden>
+        <h3 id="age-stamps-title" tabindex="-1">This needs seven stamps.</h3>
+        <p class="age-stage-copy">The stamp is afraid of your mouse. Catch it.<br>Keyboard and touch users have union protection.</p>
+        <div class="stamp-arena" id="stamp-arena">
+          <span class="stamp-watermark" aria-hidden="true">OFFICIALLY UNNECESSARY<br>FORM AGE-404</span>
+          <button class="stamp-button" id="age-stamp" type="button">STAMP PAPERWORK</button>
+        </div>
+        <p class="stamp-count" id="age-stamp-count" role="status" aria-live="polite">0 / 7 completely necessary stamps</p>
+      </section>
+
+      <section class="age-stage" id="age-stage-confirm" aria-labelledby="age-confirm-title" hidden>
+        <h3 id="age-confirm-title" tabindex="-1">Are you sure about that?</h3>
+        <p class="age-stage-copy" id="age-confirm-question">Five confirmations. Because one would be reasonable.</p>
+        <div class="age-confirm-number" id="age-confirm-number" aria-hidden="true">42</div>
+        <p class="age-stage-counter" id="age-confirm-count">0 / 5 final, final confirmations</p>
+        <div class="age-confirm-actions">
+          <button class="button full-width" id="age-confirm-yes" type="button">Yes. Still my age.</button>
+          <button class="bureau-button" id="age-restart" type="button">No. Restart the bureaucracy.</button>
+        </div>
+      </section>
+      <p class="age-dialog-feedback" id="age-dialog-feedback" role="status" aria-live="polite" aria-atomic="true">Estimated completion time: emotionally, several years.</p>
+    </div>
+  </dialog>
+
   <footer class="site-footer shell">
     <div class="footer-note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>A parody demo, not affiliated with Roblox. No real Robux, prizes, or account access.<br>Never share your real account password on a reward website.</span></div>
     <span class="footer-signoff">MADE WITH <span>✦</span> AND QUESTIONABLE INTENTIONS</span>
@@ -590,6 +708,228 @@
       let finished = false;
       let quackCount = 0;
       let danceIndex = 0;
+      const ageDialog = $('age-dialog');
+      const ageStages = ['dial', 'roman', 'stamps', 'confirm'].map((key) => $(`age-stage-${key}`));
+      const ageHeadings = ['dial', 'roman', 'stamps', 'confirm'].map((key) => $(`age-${key}-title`));
+      const ageMarkers = Array.from(document.querySelectorAll('.age-progress li'));
+      let ageDraft = 42;
+      let ageDepartment = 0;
+      let ageApproved = false;
+      let ageStamps = 0;
+      let ageDodges = 0;
+      let ageConfirmations = 0;
+
+      function romanAge(number) {
+        const numerals = [[100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+        let result = '';
+        for (const [value, letter] of numerals) {
+          while (number >= value) { result += letter; number -= value; }
+        }
+        return result;
+      }
+
+      function setAgeFeedback(message, success = false) {
+        $('age-dialog-feedback').textContent = message;
+        $('age-dialog-feedback').classList.toggle('success', success);
+      }
+
+      function paintAge() {
+        $('age-readout').textContent = String(ageDraft);
+        $('age-range').value = String(100 - ageDraft);
+        $('age-range').setAttribute('aria-valuetext', `${ageDraft} pretend years old`);
+        $('age-decimal-hint').textContent = String(ageDraft);
+        $('age-roman-hint').textContent = romanAge(ageDraft);
+        $('age-confirm-number').textContent = String(ageDraft);
+      }
+
+      function showAgeDepartment(index, focus = true) {
+        ageDepartment = index;
+        ageStages.forEach((stage, position) => { stage.hidden = position !== index; });
+        ageMarkers.forEach((marker, position) => {
+          marker.classList.toggle('current', position === index);
+          marker.classList.toggle('complete', position < index);
+          if (position === index) marker.setAttribute('aria-current', 'step');
+          else marker.removeAttribute('aria-current');
+        });
+        $('age-stage-counter').textContent = `DEPARTMENT ${index + 1} / ${ageStages.length}`;
+        const notices = [
+          'Estimated completion time: emotionally, several years.',
+          'Arabic numerals? In THIS economy? Absolutely not.',
+          'The stamp will dodge your mouse four times, then run out of stamina.',
+          'Five confirmations. Because one would be reasonable.'
+        ];
+        setAgeFeedback(notices[index]);
+        if (focus && ageDialog.open) {
+          ageHeadings[index].focus({ preventScroll: true });
+          ageDialog.scrollTop = 0;
+        }
+      }
+
+      function resetStampPosition() {
+        const stamp = $('age-stamp');
+        stamp.style.left = '50%';
+        stamp.style.top = '115px';
+        stamp.style.transform = 'translateX(-50%)';
+      }
+
+      function resetAgeGate() {
+        if (ageDialog.open) ageDialog.close();
+        ageDraft = 42;
+        ageApproved = false;
+        ageStamps = 0;
+        ageDodges = 0;
+        ageConfirmations = 0;
+        $('age-roman-form').reset();
+        $('age-roman-answer').removeAttribute('aria-invalid');
+        $('age-stamp-count').textContent = '0 / 7 completely necessary stamps';
+        $('age-confirm-count').textContent = '0 / 5 final, final confirmations';
+        $('age-confirm-question').textContent = 'Five confirmations. Because one would be reasonable.';
+        $('age-summary').textContent = 'Choose a pretend age. The hard way.';
+        $('age-status').textContent = 'Required to continue. Pick a fake age; nothing is saved.';
+        $('age-status').classList.remove('approved');
+        $('login-submit').disabled = true;
+        resetStampPosition();
+        paintAge();
+        showAgeDepartment(0, false);
+      }
+
+      function openAgeSelector() {
+        if (ageDialog.open) return;
+        if (ageApproved) {
+          // Editing an approved age starts a fresh, entirely unnecessary application.
+          const previousAge = ageDraft;
+          resetAgeGate();
+          ageDraft = previousAge;
+          paintAge();
+        }
+        ageDialog.showModal();
+        showAgeDepartment(ageDepartment);
+      }
+
+      function atAgeDepartment(index) {
+        return ageDialog.open && !ageApproved && ageDepartment === index;
+      }
+
+      function nudgeAge(amount) {
+        if (!atAgeDepartment(0)) return;
+        ageDraft = ((ageDraft - 1 + amount) % 99 + 99) % 99 + 1;
+        paintAge();
+        setAgeFeedback('The buttons wrap around at 1 and 99. Our committee sees no problem.');
+      }
+
+      $('open-age-selector').addEventListener('click', openAgeSelector);
+      $('close-age-selector').addEventListener('click', () => {
+        ageDialog.close('paused');
+        $('age-status').textContent = 'Paperwork paused. Reopen the department to continue your ordeal.';
+      });
+      ageDialog.addEventListener('cancel', () => {
+        $('age-status').textContent = 'Escape accepted. Your unfinished paperwork is still waiting.';
+      });
+      $('age-range').addEventListener('input', () => {
+        if (!atAgeDepartment(0)) return;
+        ageDraft = 100 - Number($('age-range').value);
+        paintAge();
+        setAgeFeedback('Yes, moving right makes you younger. A triumph of interface design.');
+      });
+      $('age-minus').addEventListener('click', () => nudgeAge(-3));
+      $('age-plus').addEventListener('click', () => nudgeAge(7));
+      $('age-random').addEventListener('click', () => {
+        if (!atAgeDepartment(0)) return;
+        ageDraft = 1 + ((ageDraft - 1 + 1 + Math.floor(Math.random() * 98)) % 99);
+        paintAge();
+        setAgeFeedback('The birthday committee has assigned you a new era. You are welcome.');
+      });
+      $('age-lock').addEventListener('click', () => {
+        if (!atAgeDepartment(0)) return;
+        paintAge();
+        showAgeDepartment(1);
+      });
+      $('age-roman-form').addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!atAgeDepartment(1)) return;
+        const answer = $('age-roman-answer').value.trim().toUpperCase();
+        if (answer !== romanAge(ageDraft)) {
+          $('age-roman-answer').setAttribute('aria-invalid', 'true');
+          setAgeFeedback(`REJECTED. The ancient committee expects ${romanAge(ageDraft)}. It is literally written above.`);
+          replayAnimation($('age-roman-form'), 'shake');
+          $('age-roman-answer').focus();
+          return;
+        }
+        $('age-roman-form').reset();
+        $('age-roman-answer').removeAttribute('aria-invalid');
+        showAgeDepartment(2);
+      });
+      $('age-roman-answer').addEventListener('input', () => $('age-roman-answer').removeAttribute('aria-invalid'));
+
+      $('age-stamp').addEventListener('pointerenter', (event) => {
+        const stamp = $('age-stamp');
+        if (!atAgeDepartment(2) || ageDodges >= 4 || event.pointerType !== 'mouse'
+          || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          || window.matchMedia('(pointer: coarse)').matches || stamp.matches(':focus-visible')) return;
+        const arena = $('stamp-arena');
+        const bounds = arena.getBoundingClientRect();
+        const farRight = Math.max(12, arena.clientWidth - stamp.offsetWidth - 12);
+        const farBottom = Math.max(12, arena.clientHeight - stamp.offsetHeight - 12);
+        stamp.style.transform = 'none';
+        stamp.style.left = `${event.clientX - bounds.left < arena.clientWidth / 2 ? farRight : 12}px`;
+        stamp.style.top = `${event.clientY - bounds.top < arena.clientHeight / 2 ? farBottom : 12}px`;
+        ageDodges += 1;
+        setAgeFeedback(ageDodges === 4
+          ? 'The stamp is exhausted. Its union has ordered it to sit still.'
+          : `The stamp has fled the scene. Escape attempt ${ageDodges} / 4.`);
+      });
+      $('age-stamp').addEventListener('click', () => {
+        if (!atAgeDepartment(2)) return;
+        ageStamps += 1;
+        $('age-stamp-count').textContent = `${ageStamps} / 7 completely necessary stamps`;
+        const excuses = [
+          'Stamped. Please stamp the stamp to confirm the stamp.',
+          'Second stamp received. The first stamp is jealous.',
+          'Third stamp received. Only four more, for absolutely no reason.',
+          'Fourth stamp received. Your paperwork has paperwork.',
+          'Fifth stamp received. The committee has ordered snacks.',
+          'Sixth stamp received. One more for the stamp supervisor.'
+        ];
+        if (ageStamps === 7) showAgeDepartment(3);
+        else setAgeFeedback(excuses[ageStamps - 1], true);
+      });
+
+      $('age-restart').addEventListener('click', () => {
+        if (!atAgeDepartment(3)) return;
+        // The caller explicitly chose to restart; ordinary closing keeps their progress.
+        const currentAge = ageDraft;
+        resetAgeGate();
+        ageDraft = currentAge;
+        paintAge();
+        ageDialog.showModal();
+        showAgeDepartment(0);
+        setAgeFeedback('Application shredded. The committee looks delighted.');
+      });
+      $('age-confirm-yes').addEventListener('click', () => {
+        if (!atAgeDepartment(3)) return;
+        ageConfirmations += 1;
+        $('age-confirm-count').textContent = `${ageConfirmations} / 5 final, final confirmations`;
+        if (ageConfirmations === 5) {
+          ageApproved = true;
+          $('age-summary').textContent = `${ageDraft} alleged years old. Edit, if you dare.`;
+          $('age-status').textContent = 'Age approved. You have emotionally aged several years. Login unlocked.';
+          $('age-status').classList.add('approved');
+          $('login-submit').disabled = false;
+          ageDialog.close('approved');
+          $('login-submit').focus({ preventScroll: true });
+          return;
+        }
+        const questions = [
+          '',
+          `Really, actually ${ageDraft}? The committee has doubts.`,
+          'Have you counted ALL your birthdays? Even the awkward ones?',
+          'Has your skeleton signed off on this number?',
+          `Final final FINAL answer: ${ageDraft}? One more confirmation.`
+        ];
+        $('age-confirm-question').textContent = questions[ageConfirmations];
+        setAgeFeedback(`Confirmation ${ageConfirmations} accepted. Unfortunately, we require ${5 - ageConfirmations} more.`);
+        replayAnimation($('age-confirm-number'), 'pop-in');
+      });
 
       function isStep(key) {
         return sessionStarted && !finished && steps[currentStep]?.key === key;
@@ -628,6 +968,7 @@
         finished = false;
         $('login-form').reset();
         $('demo-username').setCustomValidity('');
+        resetAgeGate();
         resetChallenges();
         $('player-greeting').textContent = 'HEY, PLAYER. LOOKING VERY HUMAN TODAY.';
         setFeedback('');
@@ -718,11 +1059,15 @@
         $('demo-username').setCustomValidity('');
         $('demo-username').value = 'BananaBoss';
         $('demo-password').value = 'definitely-not-a-password';
-        $('login-form').querySelector('[type="submit"]').focus();
+        $(ageApproved ? 'login-submit' : 'open-age-selector').focus();
       });
 
       $('login-form').addEventListener('submit', (event) => {
         event.preventDefault();
+        if (!ageApproved) {
+          openAgeSelector();
+          return;
+        }
         playerAlias = $('demo-username').value.trim();
         // Never read the password. Reset the entire form immediately to discard it.
         $('login-form').reset();
@@ -735,6 +1080,8 @@
         sessionStarted = true;
         currentStep = 0;
         finished = false;
+        // The pretend age has served its joke. Discard it before starting the challenges.
+        resetAgeGate();
         resetChallenges();
         setFeedback('');
         // textContent prevents an alias from being interpreted as HTML.
